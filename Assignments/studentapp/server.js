@@ -1,43 +1,36 @@
 const express = require('express');
 const mongoose = require('mongoose');
+const path = require('path');
+
 const app = express();
-//read html file
 app.use(express.urlencoded({ extended: true }));
-//connect to mongodb 
-mongoose.connect("mongodb://localhost:27017/studentDB")
-.then(() => {console.log("Connected to MongoDB")})
-.catch((err) => {console.log(err)});
-//create schema
+app.use(express.static(path.join(__dirname, 'public')));
+
+mongoose.connect('mongodb://127.0.0.1:27017/studentDB')
+  .then(() => console.log('MongoDB Connected'))
+  .catch(err => console.log(err));
+
 const studentSchema = new mongoose.Schema({
-name: String,
-email: String,
-rollno: Number,
-branch: String
+  name: String,
+  email: String,
+  rollno: Number
 });
-//create model
-const Student = mongoose.model("Student", studentSchema);
-const path = require("path");
-app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "index.html"));
-});
-//store data in mongodb
-app.post("/addstudent", async (req, res) => {
+
+const Student = mongoose.model('Student', studentSchema);
+
+app.post('/add-student', async (req, res) => {
+  try {
     const student = new Student({
-        name: req.body.name,
-        email: req.body.email,
-        rollno: req.body.rollno,
-        branch: req.body.branch
+      name: req.body.name,
+      email: req.body.email,
+      rollno: req.body.rollno
     });
-    try {
-        await student.save();
-        console.log("Student added successfully");
-        res.send("Student added successfully");
-    } catch (err) {
-        console.log(err);
-        res.status(500).send("Error adding student");
-    }
+    await student.save();
+    res.send('Student saved successfully!');
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Error saving student');
+  }
 });
-//start server
-app.listen(3000, () => {
-    console.log("Server started on port 3000");
-});
+
+app.listen(5000, () => console.log('Server running on http://localhost:5000'));
