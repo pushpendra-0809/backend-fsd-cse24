@@ -1,7 +1,14 @@
 {
+  "name": "graphql-api",
+  "version": "1.0.0",
+  "description": "Assignment 3 - Basic GraphQL API using Express",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
   "dependencies": {
-    "express": "^5.3.0",
+    "express": "^4.21.2",
     "express-graphql": "^0.12.0",
-    "graphql": "^17.0.2"
+    "graphql": "^15.8.0"
   }
 }

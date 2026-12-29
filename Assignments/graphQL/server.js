@@ -1,10 +1,54 @@
-const express = require('express'); const { graphqlHTTP } = require('express-graphql'); const { buildSchema } = require('graphql'); const app = express(); // Sample student data 
-const students = [    { id: 1, name: "Amit", age: 20 },    { id: 2, name: "Riya", age: 21 },    { id: 3, name: "Rahul", age: 22 } ]; 
-// Create GraphQL Schema 
-const schema = buildSchema(`    type Student {        id: Int        name: String        age: Int    }    type Query {        hello: String        getStudents: [Student]        getStudent(id: Int): Student    } `); 
-// Resolver functions 
-const root = {    hello: () => {        return "Welcome to GraphQL API";    },    getStudents: () => {        return students;    },    getStudent: (args) => {        return students.find(s => s.id === args.id);    } };
-// GraphQL endpoint 
-app.use('/graphql', graphqlHTTP({    schema: schema,    rootValue: root,    graphiql: true }));
-// Start server 
-app.listen(3000, () => {    console.log("Server running on port 3000"); });
+const express = require('express');
+const { graphqlHTTP } = require('express-graphql');
+const { buildSchema } = require('graphql');
+
+const app = express();
+
+// Sample data (in-memory)
+const students = [
+  { id: '1', name: 'Aarav', course: 'CSE' },
+  { id: '2', name: 'Diya', course: 'IT' }
+];
+
+const schema = buildSchema(`
+  type Student {
+    id: ID
+    name: String
+    course: String
+  }
+
+  type Query {
+    hello: String
+    students: [Student]
+    student(id: ID!): Student
+  }
+
+  type Mutation {
+    addStudent(name: String!, course: String!): Student
+  }
+`);
+
+const root = {
+  hello: () => 'Welcome to GraphQL API',
+  students: () => students,
+  student: ({ id }) => students.find(s => s.id === id),
+  addStudent: ({ name, course }) => {
+    const newStudent = {
+      id: String(students.length + 1),
+      name,
+      course
+    };
+    students.push(newStudent);
+    return newStudent;
+  }
+};
+
+app.use('/graphql', graphqlHTTP({
+  schema: schema,
+  rootValue: root,
+  graphiql: true
+}));
+
+app.listen(4000, () => {
+  console.log('GraphQL server running at http://localhost:4000/graphql');
+});
