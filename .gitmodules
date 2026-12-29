@@ -1,0 +1,3 @@
+[submodule "Project/ERP"]
+	path = Project/ERP
+	url = https://github.com/pushpendra-0809/project_erp.git
