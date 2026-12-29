@@ -106,7 +106,56 @@ const App = () => {
           )}
         </div>
       </div>
- 
+
+      {/* Notes List Section */}
+      <section className="notes-list-section">
+        {loading ? (
+          <p className="status-msg">Loading notes...</p>
+        ) : filteredDocuments.length === 0 ? (
+          <div className="empty-state">
+            <p>No notes found matching "{search}".</p>
+            {search && (
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setSearch("")}
+              >
+                Reset Search
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="notes-grid">
+            {filteredDocuments.map((doc) => (
+              <div key={doc.id || doc.file} className="note-card">
+                <div className="note-info">
+                  <div className="note-title-row">
+                    <h2 className="note-title">{doc.name}</h2>
+                    {doc.subject && (
+                      <span className="subject-tag">{doc.subject}</span>
+                    )}
+                  </div>
+                  {doc.description && (
+                    <p className="note-description">{doc.description}</p>
+                  )}
+                  <span className="file-name">{doc.file}</span>
+                </div>
+                <div className="note-action">
+                  <a
+                    href={`${API_BASE_URL}/files/${encodeURIComponent(doc.file)}`}
+                    download={doc.file}
+                    className="download-link"
+                  >
+                    <button type="button" className="btn btn-download">
+                      Download
+                    </button>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 };

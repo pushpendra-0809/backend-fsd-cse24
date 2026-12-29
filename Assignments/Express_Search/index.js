@@ -83,7 +83,7 @@ app.get("/api/notes", (req, res) => {
 
 // 2. GET /files/:filename - Download specific file
 app.get("/files/:filename", (req, res) => {
-  const filename = req.params.filename;
+  const filename = path.basename(req.params.filename);
   const filePath = path.join(filesDirectory, filename);
 
   if (fs.existsSync(filePath)) {
