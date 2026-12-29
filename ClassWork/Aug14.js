@@ -14,8 +14,9 @@
 // event.emit("greet");
 // event.emit("greet");
 // event.emit("greet");
-//Program 1:create custom EventEmitter that trigger "greet" or "exit"
-class MyEmitter extends EventEmitter{}
+//Program 1: create custom EventEmitter that triggers "greet" or "exit"
+const EventEmitter = require("events");
+class MyEmitter extends EventEmitter {}
 const event=new MyEmitter()
 event.on("greet",(name)=>{
 console.log(`hello ${name}`);//template literals`${}`
